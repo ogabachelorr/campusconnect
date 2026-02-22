@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Setup - CampusConnect</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="dashboard fade-in">
+    <div style="max-width: 800px; margin: 50px auto; background: white; padding: 40px; border-radius: 12px;">
+        <h1>🤖 AI Module Setup</h1>
+        
+        <h2>Step 1: Get OpenAI API Key</h2>
+        <ol>
+            <li>Go to <a href="https://platform.openai.com/signup" target="_blank">OpenAI Platform</a></li>
+            <li>Sign up or login</li>
+            <li>Go to <a href="https://platform.openai.com/api-keys" target="_blank">API Keys</a></li>
+            <li>Click "Create new secret key"</li>
+            <li>Copy the key (starts with sk-...)</li>
+        </ol>
+        
+        <h2>Step 2: Configure AI</h2>
+        <p>Edit: <code>config/ai_config.php</code></p>
+        <pre style="background: #f3f4f6; padding: 15px; border-radius: 8px;">
+define('OPENAI_API_KEY', 'sk-your-actual-key-here');
+define('AI_ENABLED', true);
+        </pre>
+        
+        <h2>Step 3: Test AI Features</h2>
+        <p>Go to: <a href="notices/create_ai.php">AI Notice Creator</a></p>
+        
+        <h2>AI Features Available:</h2>
+        <ul>
+            <li>✨ <strong>AI Improve:</strong> Enhances notice clarity and professionalism</li>
+            <li>🏷️ <strong>AI Categorize:</strong> Auto-suggests best category</li>
+            <li>📝 <strong>Smart Writing:</strong> Better engagement with students</li>
+        </ul>
+        
+        <h2>Cost:</h2>
+        <p>OpenAI charges ~$0.002 per notice improvement (very cheap!)</p>
+        
+        <p style="margin-top: 30px;">
+            <a href="campusconnect/login.php" class="btn">Back to Login</a>
+        </p>
+    </div>
+</div>
+</body>
+</html>

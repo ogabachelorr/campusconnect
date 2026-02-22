@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ollama Setup - CampusConnect</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="dashboard fade-in">
+    <div style="max-width: 900px; margin: 50px auto; background: white; padding: 40px; border-radius: 12px;">
+        <h1>🤖 Ollama Local AI Setup</h1>
+        
+        <div style="background: #d1fae5; padding: 20px; border-radius: 8px; margin: 20px 0;">
+            <h3>✅ Benefits of Ollama:</h3>
+            <ul>
+                <li>100% FREE - No API costs</li>
+                <li>Works OFFLINE - No internet needed</li>
+                <li>PRIVATE - Data stays on your computer</li>
+                <li>FAST - No network latency</li>
+            </ul>
+        </div>
+        
+        <h2>Step 1: Download Ollama</h2>
+        <ol>
+            <li>Go to <a href="https://ollama.ai/download" target="_blank">https://ollama.ai/download</a></li>
+            <li>Download for Windows</li>
+            <li>Run installer (OllamaSetup.exe)</li>
+            <li>Wait for installation to complete</li>
+        </ol>
+        
+        <h2>Step 2: Install AI Model</h2>
+        <p>Open Command Prompt and run:</p>
+        <pre style="background: #1f2937; color: #10b981; padding: 15px; border-radius: 8px;">
+ollama pull llama2
+        </pre>
+        
+        <p><strong>Alternative models:</strong></p>
+        <ul>
+            <li><code>ollama pull mistral</code> - Faster, good quality</li>
+            <li><code>ollama pull codellama</code> - Best for code</li>
+            <li><code>ollama pull llama2:7b</code> - Smaller, faster</li>
+        </ul>
+        
+        <h2>Step 3: Verify Ollama is Running</h2>
+        <p>Check if Ollama is running:</p>
+        <pre style="background: #1f2937; color: #10b981; padding: 15px; border-radius: 8px;">
+curl http://localhost:11434
+        </pre>
+        <p>Should return: "Ollama is running"</p>
+        
+        <h2>Step 4: Configure CampusConnect</h2>
+        <p>Edit: <code>config/ai_config.php</code></p>
+        <pre style="background: #f3f4f6; padding: 15px; border-radius: 8px;">
+define('AI_MODE', 'ollama');
+define('OLLAMA_MODEL', 'llama2');
+define('AI_ENABLED', true);
+        </pre>
+        
+        <h2>Step 5: Test AI</h2>
+        <p><a href="notices/create_ai.php" class="btn btn-success">Test AI Notice Creator</a></p>
+        
+        <hr style="margin: 40px 0;">
+        
+        <h2>Troubleshooting</h2>
+        
+        <h3>Ollama not running?</h3>
+        <p>Start Ollama from Start Menu or run:</p>
+        <pre style="background: #1f2937; color: #10b981; padding: 15px; border-radius: 8px;">
+ollama serve
+        </pre>
+        
+        <h3>Model not found?</h3>
+        <p>List installed models:</p>
+        <pre style="background: #1f2937; color: #10b981; padding: 15px; border-radius: 8px;">
+ollama list
+        </pre>
+        
+        <h3>Slow responses?</h3>
+        <p>Use smaller model:</p>
+        <pre style="background: #1f2937; color: #10b981; padding: 15px; border-radius: 8px;">
+ollama pull llama2:7b
+        </pre>
+        
+        <hr style="margin: 40px 0;">
+        
+        <h2>System Requirements</h2>
+        <ul>
+            <li><strong>RAM:</strong> 8GB minimum (16GB recommended)</li>
+            <li><strong>Storage:</strong> 4-7GB per model</li>
+            <li><strong>OS:</strong> Windows 10/11, macOS, Linux</li>
+        </ul>
+        
+        <p style="margin-top: 30px;">
+            <a href="campusconnect/login.php" class="btn">Back to Login</a>
+            <a href="ai_setup_guide.html" class="btn" style="background: #6b7280; margin-left: 10px;">OpenAI Setup</a>
+        </p>
+    </div>
+</div>
+</body>
+</html>

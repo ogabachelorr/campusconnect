@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Email Setup Guide - CampusConnect</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="dashboard fade-in">
+    <div style="max-width: 800px; margin: 50px auto;">
+        <div style="background: white; padding: 40px; border-radius: 12px; box-shadow: var(--shadow);">
+            <h1>📧 Email Setup Guide</h1>
+            
+            <h2>Option 1: Gmail SMTP (Recommended)</h2>
+            
+            <h3>Step 1: Get Gmail App Password</h3>
+            <ol>
+                <li>Go to <a href="https://myaccount.google.com/" target="_blank">Google Account</a></li>
+                <li>Click <strong>Security</strong></li>
+                <li>Enable <strong>2-Step Verification</strong></li>
+                <li>Search for <strong>App passwords</strong></li>
+                <li>Create app password for <strong>Mail</strong></li>
+                <li><strong>Copy the 16-character password</strong></li>
+            </ol>
+            
+            <h3>Step 2: Update Email Config</h3>
+            <p>Edit: <code>config/email_config.php</code></p>
+            <pre style="background: #f3f4f6; padding: 15px; border-radius: 8px; overflow-x: auto;">
+define('SMTP_USERNAME', 'your-email@gmail.com');
+define('SMTP_PASSWORD', 'your-16-char-app-password');
+define('SMTP_FROM_EMAIL', 'your-email@gmail.com');
+            </pre>
+            
+            <h3>Step 3: Configure php.ini</h3>
+            <ol>
+                <li>Open XAMPP Control Panel</li>
+                <li>Click <strong>Config</strong> → <strong>php.ini</strong></li>
+                <li>Find <code>[mail function]</code> section</li>
+                <li>Update:</li>
+            </ol>
+            <pre style="background: #f3f4f6; padding: 15px; border-radius: 8px; overflow-x: auto;">
+SMTP=smtp.gmail.com
+smtp_port=587
+sendmail_from=your-email@gmail.com
+sendmail_path="\"C:\xampp\sendmail\sendmail.exe\" -t"
+            </pre>
+            
+            <h3>Step 4: Configure sendmail.ini</h3>
+            <ol>
+                <li>Open: <code>C:\xampp\sendmail\sendmail.ini</code></li>
+                <li>Update:</li>
+            </ol>
+            <pre style="background: #f3f4f6; padding: 15px; border-radius: 8px; overflow-x: auto;">
+smtp_server=smtp.gmail.com
+smtp_port=587
+auth_username=your-email@gmail.com
+auth_password=your-16-char-app-password
+force_sender=your-email@gmail.com
+            </pre>
+            
+            <h3>Step 5: Restart Apache</h3>
+            <ol>
+                <li>Stop Apache in XAMPP</li>
+                <li>Start Apache again</li>
+            </ol>
+            
+            <hr style="margin: 40px 0;">
+            
+            <h2>Option 2: Use Mailtrap (For Testing)</h2>
+            <ol>
+                <li>Sign up at <a href="https://mailtrap.io" target="_blank">Mailtrap.io</a></li>
+                <li>Get SMTP credentials from inbox settings</li>
+                <li>Update <code>config/email_config.php</code> with Mailtrap credentials</li>
+            </ol>
+            
+            <hr style="margin: 40px 0;">
+            
+            <h2>Test Your Setup</h2>
+            <p><a href="test_email.php" class="btn">Go to Email Test Page</a></p>
+            
+            <hr style="margin: 40px 0;">
+            
+            <h2>Quick Files to Edit</h2>
+            <ul>
+                <li><code>C:\xampp\php\php.ini</code> - PHP mail settings</li>
+                <li><code>C:\xampp\sendmail\sendmail.ini</code> - Sendmail config</li>
+                <li><code>config/email_config.php</code> - CampusConnect email settings</li>
+            </ul>
+            
+            <p style="margin-top: 30px;">
+                <a href="campusconnect/login.php" class="btn">Back to Login</a>
+            </p>
+        </div>
+    </div>
+</div>
+</body>
+</html>
