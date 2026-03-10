@@ -60,10 +60,6 @@ $count = $stmt->fetchColumn();
             </a>
         </div>
 
-        <section style="background: white; padding: 30px; border-radius: 12px; box-shadow: var(--shadow);">
-            <h3 style="color: var(--primary); margin-bottom: 15px;"><i class="fas fa-info-circle"></i> Welcome</h3>
-            <p style="color: #6b7280; line-height: 1.6;">Create and manage academic notices. Your notices will be sent to targeted students based on department and course selection.</p>
-        </section>
     </div>
 </body>
 </html>

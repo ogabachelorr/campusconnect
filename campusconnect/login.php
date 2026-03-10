@@ -41,95 +41,35 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <style>
         body {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .floating-shapes {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-            z-index: 0;
-        }
-        
-        .shape {
-            position: absolute;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
-            animation: float 20s infinite;
-        }
-        
-        .shape:nth-child(1) { width: 80px; height: 80px; left: 10%; animation-delay: 0s; }
-        .shape:nth-child(2) { width: 120px; height: 120px; right: 15%; animation-delay: 2s; }
-        .shape:nth-child(3) { width: 60px; height: 60px; left: 70%; animation-delay: 4s; }
-        .shape:nth-child(4) { width: 100px; height: 100px; right: 40%; animation-delay: 6s; }
-        
-        @keyframes float {
-            0%, 100% { transform: translateY(0) rotate(0deg); }
-            50% { transform: translateY(-100px) rotate(180deg); }
+            padding: 20px;
         }
         
         .login-container {
-            position: relative;
-            z-index: 1;
-            width: 450px;
-            background: white;
+            width: 100%;
+            max-width: 450px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
             border-radius: 24px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--glass-border);
             overflow: hidden;
             animation: slideUp 0.6s ease;
         }
         
-        @keyframes slideUp {
-            from { opacity: 0; transform: translateY(50px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        
         .login-header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
             padding: 40px;
             text-align: center;
             color: white;
         }
         
-        .login-header h1 {
-            margin: 0;
-            font-size: 36px;
-            font-weight: 700;
-        }
-        
-        .login-header p {
-            margin: 10px 0 0 0;
-            opacity: 0.9;
-            font-size: 16px;
-        }
-        
         .login-body {
             padding: 40px;
         }
-        
-        .error-message {
-            background: #fee;
-            color: #c33;
-            padding: 12px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-            text-align: center;
-            animation: shake 0.5s;
-        }
-        
-        @keyframes shake {
-            0%, 100% { transform: translateX(0); }
-            25% { transform: translateX(-10px); }
-            75% { transform: translateX(10px); }
-        }
-        
+
         .input-group {
             margin-bottom: 25px;
             position: relative;
@@ -138,7 +78,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         .input-group label {
             display: block;
             margin-bottom: 8px;
-            color: #374151;
+            color: var(--text-main);
             font-weight: 600;
             font-size: 14px;
         }
@@ -147,71 +87,43 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             position: absolute;
             left: 15px;
             top: 43px;
-            color: #9ca3af;
+            color: var(--text-muted);
         }
         
         .input-group input {
             width: 100%;
             padding: 14px 14px 14px 45px;
-            border: 2px solid #e5e7eb;
+            border: 2px solid var(--glass-border);
             border-radius: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
             font-size: 15px;
             transition: all 0.3s;
         }
         
         .input-group input:focus {
-            border-color: #667eea;
+            border-color: var(--primary);
             outline: none;
-            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+            background: rgba(255, 255, 255, 0.1);
         }
-        
-        .login-btn {
-            width: 100%;
-            padding: 16px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            border: none;
-            border-radius: 12px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s;
-            margin-top: 10px;
-        }
-        
-        .login-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
-        }
-        
+
         .login-footer {
             text-align: center;
             margin-top: 25px;
             padding-top: 25px;
-            border-top: 1px solid #e5e7eb;
+            border-top: 1px solid var(--glass-border);
         }
         
         .demo-accounts {
-            background: #f9fafb;
+            background: rgba(255, 255, 255, 0.05);
             padding: 15px;
             border-radius: 12px;
             font-size: 13px;
-            color: #6b7280;
-        }
-        
-        .demo-accounts strong {
-            color: #374151;
+            color: var(--text-muted);
         }
     </style>
 </head>
 <body>
-    <div class="floating-shapes">
-        <div class="shape"></div>
-        <div class="shape"></div>
-        <div class="shape"></div>
-        <div class="shape"></div>
-    </div>
-
     <div class="login-container">
         <div class="login-header">
             <h1><i class="fas fa-graduation-cap"></i> CampusConnect</h1>

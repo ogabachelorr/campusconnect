@@ -164,9 +164,9 @@ if (isset($_POST['publish'])) {
         </div>
     </form>
 
-    <div style="background: white; padding: 20px; border-radius: 12px; margin-top: 20px; box-shadow: var(--shadow);">
-        <h3><i class="fas fa-lightbulb"></i> AI Features</h3>
-        <ul style="color: #6b7280; line-height: 1.8;">
+    <div class="glass-panel" style="padding: 30px; margin-top: 40px;">
+        <h3 style="margin-bottom: 15px; color: var(--dark);"><i class="fas fa-lightbulb" style="color: var(--primary);"></i> AI Features</h3>
+        <ul style="color: var(--text-muted); line-height: 1.8; padding-left: 20px;">
             <li><strong>AI Improve:</strong> Enhances your notice for clarity and professionalism</li>
             <li><strong>AI Categorize:</strong> Automatically suggests the best category</li>
             <li><strong>Smart Targeting:</strong> AI can suggest relevant departments/courses</li>

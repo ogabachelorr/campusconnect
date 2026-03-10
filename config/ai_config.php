@@ -3,7 +3,7 @@
 define('AI_ENABLED', true);
 define('AI_MODE', 'ollama'); // 'ollama' or 'openai'
 define('OLLAMA_HOST', 'http://localhost:11434');
-define('OLLAMA_MODEL', 'llama2'); // or 'mistral', 'codellama'
+define('OLLAMA_MODEL', 'llama3.2:3b'); // or 'mistral', 'codellama'
 
 // OpenAI fallback (optional)
 define('OPENAI_API_KEY', 'your-openai-api-key-here');
@@ -27,8 +27,10 @@ function callOllama($prompt, $systemMessage = "You are a helpful assistant.") {
     $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
     curl_close($ch);
     
+    $errorMsg = curl_error($ch);
+    
     if ($httpCode !== 200) {
-        return ['success' => false, 'error' => 'Ollama not running'];
+        return ['success' => false, 'error' => 'Ollama error (HTTP ' . $httpCode . '): ' . $errorMsg];
     }
     
     $result = json_decode($response, true);

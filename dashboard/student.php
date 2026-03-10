@@ -50,10 +50,6 @@ $count = $stmt->fetchColumn();
             </a>
         </div>
 
-        <section style="background: white; padding: 30px; border-radius: 12px; box-shadow: var(--shadow);">
-            <h3 style="color: var(--primary); margin-bottom: 15px;"><i class="fas fa-info-circle"></i> Welcome</h3>
-            <p style="color: #6b7280; line-height: 1.6;">Stay updated with campus announcements, events, and important notices from your lecturers.</p>
-        </section>
     </div>
 </body>
 </html>

@@ -19,34 +19,55 @@ $count = $stmt->fetchColumn();
 <head>
     <title>Admin Dashboard</title>
     <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 <body>
-    <h2>Admin Dashboard</h2>
-    <p>Logged in as: <?php echo $_SESSION['user_id']; ?> | <a href="../campusconnect/logout.php">Logout</a></p>
+    <div class="dashboard fade-in">
+        <div class="topbar">
+            <h2><i class="fas fa-user-shield"></i> Admin Dashboard</h2>
+            <div class="user-info">
+                <div class="notification">
+                    <i class="fa fa-bell"></i>
+                    <?php if($count > 0): ?>
+                    <span class="badge"><?php echo $count; ?></span>
+                    <?php endif; ?>
+                </div>
+                <span>Admin</span>
+                <a href="../campusconnect/logout.php" class="logout-link"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+        </div>
 
-<ul>
-    <li><a href="departments.php">Manage Departments</a></li>
-    <li><a href="courses.php">Manage Courses</a></li>
-    <li><a href="users.php">Manage Users</a></li>
-</ul>
-    <div class="notification">
-        <i class="fa fa-bell"></i>
-        <span class="badge"><?php echo $count; ?></span>
+        <div class="nav-cards">
+            <a href="departments.php" class="nav-card">
+                <i class="fas fa-building"></i>
+                <h3>Departments</h3>
+                <p>Manage system departments</p>
+            </a>
+            
+            <a href="courses.php" class="nav-card">
+                <i class="fas fa-book"></i>
+                <h3>Courses</h3>
+                <p>Manage courses</p>
+            </a>
+            
+            <a href="users.php" class="nav-card">
+                <i class="fas fa-users"></i>
+                <h3>Users</h3>
+                <p>Manage student and lecturer accounts</p>
+            </a>
+            
+            <a href="../notices/create.php" class="nav-card">
+                <i class="fas fa-plus-circle"></i>
+                <h3>Create Notice</h3>
+                <p>Post system-wide notice</p>
+            </a>
+            
+            <a href="../notices/view.php" class="nav-card">
+                <i class="fas fa-bullhorn"></i>
+                <h3>View Notices</h3>
+                <p>View all system notices</p>
+            </a>
+        </div>
     </div>
-
-<h2>Administrator Dashboard</h2>
-
-<nav>
-    <a href="../notices/create.html">Create Notice</a>
-    <a href="../notices/view.html">View Notices</a>
-    <a href="#">Manage Users</a>
-</nav>
-
-<section>
-    <p>Welcome, Administrator. You have full system control.</p>
-</section>
-
 </body>
 </html>

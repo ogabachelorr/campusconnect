@@ -81,15 +81,15 @@ $unreadCount = (int) $stmt->fetchColumn();
         </div>
     </div>
 
-    <div style="background: white; padding: 20px; border-radius: 12px; box-shadow: var(--shadow); margin-bottom: 20px;">
-        <form method="GET" style="display: flex; gap: 10px; align-items: end;">
+    <div class="glass-panel" style="padding: 20px; margin-bottom: 30px;">
+        <form method="GET" style="display: flex; gap: 10px; align-items: end; margin: 0; box-shadow: none; background: transparent; padding: 0; border: none; max-width: none;">
             <div style="flex: 1;">
                 <label><i class="fas fa-search"></i> Search</label>
-                <input type="text" name="search" placeholder="Search notices..." value="<?= htmlspecialchars($search) ?>">
+                <input type="text" name="search" placeholder="Search notices..." value="<?= htmlspecialchars($search) ?>" style="margin-bottom: 0;">
             </div>
             <div style="width: 200px;">
                 <label><i class="fas fa-filter"></i> Category</label>
-                <select name="category">
+                <select name="category" style="margin-bottom: 0;">
                     <option value="">All Categories</option>
                     <option value="Academic" <?= $category == 'Academic' ? 'selected' : '' ?>>Academic</option>
                     <option value="Events" <?= $category == 'Events' ? 'selected' : '' ?>>Events</option>
@@ -97,8 +97,8 @@ $unreadCount = (int) $stmt->fetchColumn();
                     <option value="General" <?= $category == 'General' ? 'selected' : '' ?>>General</option>
                 </select>
             </div>
-            <button type="submit" style="margin-bottom: 20px;"><i class="fas fa-search"></i> Search</button>
-            <a href="view.php" class="btn" style="margin-bottom: 20px; background: #6b7280;"><i class="fas fa-redo"></i> Reset</a>
+            <button type="submit"><i class="fas fa-search"></i> Search</button>
+            <a href="view.php" class="btn" style="background: #6b7280;"><i class="fas fa-redo"></i> Reset</a>
         </form>
     </div>
 
@@ -116,7 +116,7 @@ $unreadCount = (int) $stmt->fetchColumn();
             </div>
             <?php endforeach; ?>
         <?php else: ?>
-            <div style="background: white; padding: 40px; text-align: center; border-radius: 12px;">
+            <div class="glass-panel" style="padding: 50px; text-align: center;">
                 <i class="fas fa-inbox" style="font-size: 48px; color: #ccc;"></i>
                 <p style="color: #6b7280; margin-top: 15px;">No notices found</p>
             </div>
@@ -124,7 +124,7 @@ $unreadCount = (int) $stmt->fetchColumn();
     </div>
 
     <?php if ($totalPages > 1): ?>
-    <div style="background: white; padding: 20px; border-radius: 12px; box-shadow: var(--shadow); margin-top: 20px; text-align: center;">
+    <div class="glass-panel" style="padding: 20px; margin-top: 30px; text-align: center;">
         <?php for ($i = 1; $i <= $totalPages; $i++): ?>
             <a href="?page=<?= $i ?>&search=<?= urlencode($search) ?>&category=<?= urlencode($category) ?>" 
                class="btn <?= $i == $page ? 'btn-primary' : '' ?>" 
