@@ -69,11 +69,30 @@ if (isset($_POST['publish'])) {
         die("Title and content cannot be empty");
     }
 
-    $stmt = $pdo->prepare("INSERT INTO notices (title, content, category, target_department, target_course, posted_by) VALUES (?, ?, ?, ?, ?, ?)");
-    $stmt->execute([$title, $content, $category, $department, $course, $posted_by]);
+    $dept_val = ($department === 'ALL') ? null : $department;
+    $course_val = ($course === 'ALL') ? null : $course;
+
+    $stmt = $pdo->prepare("INSERT INTO notices (title, content, category, department_id, course_id, posted_by) VALUES (?, ?, ?, ?, ?, ?)");
+    $stmt->execute([$title, $content, $category, $dept_val, $course_val, $posted_by]);
     $notice_id = $pdo->lastInsertId();
 
-    $stmt = $pdo->prepare("SELECT user_id, email FROM users WHERE role = 'student' AND (? = 'ALL' OR department = ?) AND (? = 'ALL' OR course = ?)");
+    // AI Notification Event Extraction
+    $prompt = "Extract any specific scheduled events and their future dates from this notice text. Return ONLY a valid JSON array of objects with keys 'title' (string) and 'date' (YYYY-MM-DD format). If no clear future dates are found, return empty array []. Notice text: " . $content;
+    $ai_extract = callAI($prompt, "You are a JSON date extraction bot. Output ONLY valid JSON.");
+    if ($ai_extract['success']) {
+        $json = preg_replace('/```json|```/', '', $ai_extract['content']);
+        $events = json_decode(trim($json), true);
+        if (is_array($events)) {
+            $estmt = $pdo->prepare("INSERT INTO notice_events (notice_id, event_title, event_date, department_id, course_id) VALUES (?, ?, ?, ?, ?)");
+            foreach ($events as $e) {
+                if (!empty($e['title']) && !empty($e['date'])) {
+                    try { $estmt->execute([$notice_id, $e['title'], $e['date'], $dept_val, $course_val]); } catch (Exception $ex) {}
+                }
+            }
+        }
+    }
+
+    $stmt = $pdo->prepare("SELECT user_id, email FROM users WHERE role = 'student' AND (? = 'ALL' OR department_id = ?) AND (? = 'ALL' OR course_id = ?)");
     $stmt->execute([$department, $department, $course, $course]);
     $students = $stmt->fetchAll();
 
@@ -91,20 +110,36 @@ if (isset($_POST['publish'])) {
     header("Location: view.php?success=1");
     exit;
 }
+
+$departments = $pdo->query("SELECT * FROM departments ORDER BY name")->fetchAll();
+$courses = $pdo->query("SELECT * FROM courses ORDER BY course_name")->fetchAll();
 ?>
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Create Notice with AI</title>
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="../js/dashboard.js" defer></script>
 </head>
 <body>
-<div class="dashboard fade-in">
-    <div class="topbar">
-        <h2><i class="fas fa-robot"></i> AI-Powered Notice Creator</h2>
-        <a href="view.php" class="btn"><i class="fas fa-arrow-left"></i> Back</a>
-    </div>
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <div class="glow-orb orb-3"></div>
+
+    <div class="app-container">
+        <?php include __DIR__ . '/../components/sidebar.php'; ?>
+
+        <main class="main-content">
+            <div class="dashboard fade-in" style="margin-top: 0;">
+                <div class="topbar">
+                    <h2><i class="fas fa-robot"></i> AI-Powered Notice Creator</h2>
+                    <a href="view.php" class="btn" style="padding:8px 18px; font-size:14px;">
+                        <i class="fas fa-arrow-left"></i> Back
+                    </a>
+                </div>
 
     <?= $aiResponse ?>
 
@@ -118,10 +153,11 @@ if (isset($_POST['publish'])) {
             <div>
                 <label><i class="fas fa-tag"></i> Category</label>
                 <select name="category">
-                    <option value="Academic" <?= $suggestedCategory == 'Academic' ? 'selected' : '' ?>>Academic</option>
-                    <option value="Events" <?= $suggestedCategory == 'Events' ? 'selected' : '' ?>>Events</option>
-                    <option value="Examinations" <?= $suggestedCategory == 'Examinations' ? 'selected' : '' ?>>Examinations</option>
-                    <option value="General" <?= $suggestedCategory == 'General' ? 'selected' : '' ?>>General</option>
+                    <option value="Exams" <?= $suggestedCategory == 'Exams' ? 'selected' : '' ?>>📝 Exams</option>
+                    <option value="Events" <?= $suggestedCategory == 'Events' ? 'selected' : '' ?>>🎉 Events</option>
+                    <option value="Fees" <?= $suggestedCategory == 'Fees' ? 'selected' : '' ?>>💰 Fees</option>
+                    <option value="Timetable" <?= $suggestedCategory == 'Timetable' ? 'selected' : '' ?>>📅 Timetable</option>
+                    <option value="General" <?= $suggestedCategory == 'General' ? 'selected' : '' ?>>📢 General</option>
                 </select>
             </div>
         </div>
@@ -131,8 +167,9 @@ if (isset($_POST['publish'])) {
                 <label><i class="fas fa-building"></i> Target Department</label>
                 <select name="department">
                     <option value="ALL">All Departments</option>
-                    <option value="Computer Science">Computer Science</option>
-                    <option value="Business">Business</option>
+                    <?php foreach ($departments as $d): ?>
+                        <option value="<?= $d['id'] ?>"><?= htmlspecialchars($d['name']) ?></option>
+                    <?php endforeach; ?>
                 </select>
             </div>
 
@@ -140,8 +177,9 @@ if (isset($_POST['publish'])) {
                 <label><i class="fas fa-book"></i> Target Course</label>
                 <select name="course">
                     <option value="ALL">All Courses</option>
-                    <option value="BSc IT">BSc IT</option>
-                    <option value="BBIT">BBIT</option>
+                    <?php foreach ($courses as $c): ?>
+                        <option value="<?= $c['id'] ?>"><?= htmlspecialchars($c['course_name']) ?></option>
+                    <?php endforeach; ?>
                 </select>
             </div>
         </div>
@@ -172,6 +210,8 @@ if (isset($_POST['publish'])) {
             <li><strong>Smart Targeting:</strong> AI can suggest relevant departments/courses</li>
         </ul>
     </div>
-</div>
+            </div>
+        </main>
+    </div>
 </body>
 </html>

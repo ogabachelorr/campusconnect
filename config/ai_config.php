@@ -21,13 +21,13 @@ function callOllama($prompt, $systemMessage = "You are a helpful assistant.") {
     curl_setopt($ch, CURLOPT_POST, true);
     curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($data));
     curl_setopt($ch, CURLOPT_HTTPHEADER, ['Content-Type: application/json']);
-    curl_setopt($ch, CURLOPT_TIMEOUT, 30);
+    curl_setopt($ch, CURLOPT_TIMEOUT, 120); // Increased timeout for local AI models
     
     $response = curl_exec($ch);
     $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-    curl_close($ch);
-    
     $errorMsg = curl_error($ch);
+    
+    curl_close($ch);
     
     if ($httpCode !== 200) {
         return ['success' => false, 'error' => 'Ollama error (HTTP ' . $httpCode . '): ' . $errorMsg];

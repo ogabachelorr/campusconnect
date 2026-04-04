@@ -44,6 +44,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             display: flex;
             align-items: center;
             justify-content: center;
+            min-height: 100vh;
+            height: auto;
+            overflow-y: auto;
             padding: 20px;
         }
         
@@ -126,6 +129,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 <body>
     <div class="login-container">
         <div class="login-header">
+            <a href="index.php?home=1" style="color: rgba(255,255,255,0.7); text-decoration: none; font-size: 14px; display: block; margin-bottom: 15px;">
+                <i class="fas fa-arrow-left"></i> Back to Home
+            </a>
             <h1><i class="fas fa-graduation-cap"></i> CampusConnect</h1>
             <p>Your Campus Management Portal</p>
         </div>

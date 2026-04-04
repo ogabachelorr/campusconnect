@@ -4,15 +4,13 @@ ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 session_start();
 
-// Redirect to dashboard if already logged in
-if (isset($_SESSION['user_id'])) {
-    if (isset($_SESSION['role'])) {
-        if ($_SESSION['role'] === 'admin') header("Location: ../dashboard/admin.php");
-        elseif ($_SESSION['role'] === 'lecturer') header("Location: ../dashboard/lecturer.php");
-        else header("Location: ../dashboard/student.php");
-    } else {
-        header("Location: ../dashboard/student.php");
-    }
+// Allow viewing home page even if logged in
+if (isset($_GET['home'])) {
+    // Just show the home page, don't redirect
+} elseif (isset($_SESSION['user_id'])) {
+    if ($_SESSION['role'] === 'admin') header("Location: ../dashboard/admin.php");
+    elseif ($_SESSION['role'] === 'lecturer') header("Location: ../dashboard/lecturer.php");
+    else header("Location: ../dashboard/student.php");
     exit;
 }
 ?>
@@ -238,8 +236,6 @@ if (isset($_SESSION['user_id'])) {
             font-size: 2.5rem;
             margin-bottom: 1rem;
             display: inline-block;
-            background: linear-gradient(135deg, #fff, #e0e7ff);
-            -webkit-text-fill-color: transparent;
         }
 
         .feature-card h3 {
@@ -280,9 +276,13 @@ if (isset($_SESSION['user_id'])) {
             CampusConnect
         </div>
         <div class="nav-links">
-            <a href="#">About</a>
-            <a href="#">Features</a>
-            <a href="login.php" class="btn-login">Sign In</a>
+            <a href="about.php">About</a>
+            <a href="#features">Features</a>
+            <?php if (isset($_SESSION['user_id'])): ?>
+                <a href="../dashboard/<?= $_SESSION['role'] ?>.php" class="btn-login">Dashboard</a>
+            <?php else: ?>
+                <a href="login.php" class="btn-login">Sign In</a>
+            <?php endif; ?>
         </div>
     </nav>
 
@@ -292,23 +292,23 @@ if (isset($_SESSION['user_id'])) {
         
         <div class="cta-buttons">
             <a href="login.php" class="btn btn-primary">Get Started</a>
-            <a href="#features" class="btn btn-secondary">Learn More</a>
+            <a href="about.php" class="btn btn-secondary">Learn More</a>
         </div>
 
         <div class="features" id="features">
             <div class="feature-card">
                 <div class="feature-icon">📢</div>
-                <h3>Instant Notices</h3>
+                <h3 style="color: #ffffff;">Instant Notices</h3>
                 <p>Receive real-time notifications about important academic and administrative updates directly to your dashboard.</p>
             </div>
             <div class="feature-card">
                 <div class="feature-icon">🔒</div>
-                <h3>Secure Platform</h3>
+                <h3 style="color: #ffffff;">Secure Platform</h3>
                 <p>Role-based access ensures that sensitive information is only visible to the intended academic audiences.</p>
             </div>
             <div class="feature-card">
                 <div class="feature-icon">📱</div>
-                <h3>Always Connected</h3>
+                <h3 style="color: #ffffff;">Always Connected</h3>
                 <p>Access your campus updates from anywhere, on any device, with our modern and responsive platform.</p>
             </div>
         </div>

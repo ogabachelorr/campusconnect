@@ -14,11 +14,14 @@ $countStmt->execute([$user_id]);
 $unread = $countStmt->fetchColumn();
 
 $listStmt = $pdo->prepare("
-    SELECT notification_id, notice_id, is_read, created_at
-    FROM notifications
-    WHERE user_id = ?
-    ORDER BY created_at DESC
-    LIMIT 10
+    SELECT n.notification_id, n.notice_id, n.is_read, n.created_at,
+           COALESCE(no.title, 'New Notice') AS title,
+           COALESCE(no.category, 'General') AS category
+    FROM notifications n
+    LEFT JOIN notices no ON n.notice_id = no.notice_id
+    WHERE n.user_id = ?
+    ORDER BY n.created_at DESC
+    LIMIT 15
 ");
 $listStmt->execute([$user_id]);
 $notifications = $listStmt->fetchAll();
